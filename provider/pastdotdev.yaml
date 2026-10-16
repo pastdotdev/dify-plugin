@@ -1,0 +1,40 @@
+identity:
+  author: pastdotdev
+  name: pastdotdev
+  label:
+    en_US: past dev
+  description:
+    en_US: past dev is a memory API for AI agents. Ingest data points, recall memory for an identity, and delete data points.
+  icon: icon.svg
+  tags:
+    - productivity
+    - search
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: API key
+    placeholder:
+      en_US: past_sk_...
+    help:
+      en_US: A project API key from the past dev console. It starts with past_sk_.
+    url: https://past.dev/docs/memory-api/quickstart
+  api_host:
+    type: text-input
+    required: false
+    default: https://api.past.dev
+    label:
+      en_US: API host
+    placeholder:
+      en_US: https://api.past.dev
+    help:
+      en_US: Leave the default unless you run past dev in your own cloud. The host must use HTTPS.
+    url: https://past.dev/docs/memory-api/api-reference
+tools:
+  - tools/ingest.yaml
+  - tools/recall.yaml
+  - tools/delete_data_point.yaml
+extra:
+  python:
+    source: provider/pastdotdev.py

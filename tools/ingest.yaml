@@ -1,0 +1,100 @@
+identity:
+  name: ingest
+  author: pastdotdev
+  label:
+    en_US: Ingest
+description:
+  human:
+    en_US: Send one data point to past dev. past dev turns it into memory that Recall can read later. Each ingest spends credits.
+  llm: Save one piece of information to long-term memory in past dev. Use it for facts, decisions, preferences or events that should be remembered later. Put the information itself in content.
+parameters:
+  - name: content
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Content
+    human_description:
+      en_US: The text of the data point. Empty content is refused.
+    llm_description: The information to remember, written as complete sentences that make sense without the conversation around them.
+  - name: label
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Label
+    human_description:
+      en_US: An optional short title for the data point. Recall returns it with the source.
+    llm_description: An optional short title for this piece of information.
+  - name: timestamp
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Occurred at
+    human_description:
+      en_US: When the content occurred, as an ISO 8601 date and time (for example 2026-10-16T09:30:00Z). Empty means now.
+    llm_description: When the information occurred, as an ISO 8601 date and time with a time zone. Leave it empty when the information is about now.
+  - name: identitySource
+    type: select
+    required: false
+    form: form
+    default: fixed
+    label:
+      en_US: Identity source
+    human_description:
+      en_US: Where the identity comes from. Use "Identity field" to set it yourself, or "Dify end-user ID" to give each person who uses the app their own identity.
+    options:
+      - value: fixed
+        label:
+          en_US: Identity field
+      - value: dify_user
+        label:
+          en_US: Dify end-user ID
+  - name: identity
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: Identity
+    human_description:
+      en_US: The id of the person or customer the data point belongs to, from your own user records. In a workflow you can insert a variable. The first ingest for an identity creates it. Empty sends the data point without an identity.
+    placeholder:
+      en_US: user-1234
+  - name: audience
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: Audience
+    human_description:
+      en_US: The slug of the past dev audience that can read the memory. Empty, or "project", makes it visible to the whole project.
+    placeholder:
+      en_US: project
+  - name: id
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: Source ID
+    human_description:
+      en_US: Your stable id for this data point. Send the same id again to revise it, and use it with Delete data point. Empty means past dev uses the SHA-256 of the content.
+  - name: metadata
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: Metadata
+    human_description:
+      en_US: Optional JSON stored with the data point and returned by Recall, for example {"channel":"support"}.
+  - name: idempotencyKey
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: Idempotency key
+    human_description:
+      en_US: Optional replay key for this request. Empty means the plugin makes one key for each run, so past dev processes a retried request one time only.
+extra:
+  python:
+    source: tools/ingest.py

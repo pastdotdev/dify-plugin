@@ -1,0 +1,22 @@
+identity:
+  name: delete_data_point
+  author: pastdotdev
+  label:
+    en_US: Delete data point
+description:
+  human:
+    en_US: Delete one data point by its source ID, and the memory that past dev made from it. The deletion runs in the background.
+  llm: Delete one data point from past dev long-term memory by its source ID. Use it only when you are told to forget a specific data point.
+parameters:
+  - name: sourceId
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Source ID
+    human_description:
+      en_US: The source ID of the data point, as it was sent with Ingest.
+    llm_description: The source ID of the data point to delete, exactly as it was sent.
+extra:
+  python:
+    source: tools/delete_data_point.py

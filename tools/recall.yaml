@@ -1,0 +1,129 @@
+identity:
+  name: recall
+  author: pastdotdev
+  label:
+    en_US: Recall
+description:
+  human:
+    en_US: Read the memory past dev keeps for one identity, ranked for a natural-language query. Returns text and the full JSON response. Each recall spends credits.
+  llm: Search long-term memory in past dev for information that helps answer the current request. Write the query as a natural-language question or description of what you need to know.
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Query
+    human_description:
+      en_US: What to look for, in natural language.
+    llm_description: A natural-language question or description of the information you need from memory.
+  - name: occurredFrom
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Occurred from
+    human_description:
+      en_US: Optional inclusive start of the time window, as an ISO 8601 date and time.
+    llm_description: Optional. Only when the request is about a time period, the start of that period as an ISO 8601 date and time with a time zone.
+  - name: occurredTo
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Occurred to
+    human_description:
+      en_US: Optional inclusive end of the time window, as an ISO 8601 date and time.
+    llm_description: Optional. Only when the request is about a time period, the end of that period as an ISO 8601 date and time with a time zone.
+  - name: identitySource
+    type: select
+    required: false
+    form: form
+    default: fixed
+    label:
+      en_US: Identity source
+    human_description:
+      en_US: Where the identity comes from. Use "Identity field" to set it yourself, or "Dify end-user ID" to give each person who uses the app their own identity.
+    options:
+      - value: fixed
+        label:
+          en_US: Identity field
+      - value: dify_user
+        label:
+          en_US: Dify end-user ID
+  - name: identity
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: Identity
+    human_description:
+      en_US: The id of the person or customer whose memory to read, from your own user records. In a workflow you can insert a variable. Required when Identity source is "Identity field".
+    placeholder:
+      en_US: user-1234
+  - name: level
+    type: select
+    required: false
+    form: form
+    label:
+      en_US: Level
+    human_description:
+      en_US: The evidence budget. Low is 8,000 tokens, medium 16,000, high 24,000 and extra-high 32,000. Your plan can lower it. Empty means low. Do not set it together with Max tokens.
+    options:
+      - value: low
+        label:
+          en_US: Low
+      - value: medium
+        label:
+          en_US: Medium
+      - value: high
+        label:
+          en_US: High
+      - value: extra-high
+        label:
+          en_US: Extra high
+  - name: maxTokens
+    type: number
+    required: false
+    form: form
+    min: 1
+    label:
+      en_US: Max tokens
+    human_description:
+      en_US: An explicit evidence budget in tokens, in place of Level.
+  - name: limit
+    type: number
+    required: false
+    form: form
+    min: 1
+    max: 200
+    label:
+      en_US: Limit
+    human_description:
+      en_US: The maximum number of documents to return, from 1 to 200. Empty means 100.
+  - name: sort
+    type: select
+    required: false
+    form: form
+    label:
+      en_US: Sort
+    human_description:
+      en_US: Relevance (the default) or chronological, oldest first.
+    options:
+      - value: relevance
+        label:
+          en_US: Relevance
+      - value: chronological
+        label:
+          en_US: Chronological
+  - name: queryTimestamp
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: Query timestamp
+    human_description:
+      en_US: Read memory as it was at this ISO 8601 date and time. Empty means now.
+extra:
+  python:
+    source: tools/recall.py
